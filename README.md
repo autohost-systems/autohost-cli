@@ -26,7 +26,7 @@ CLI to automate self-hosting on Linux: install applications, manage the agent, a
 ### From GitHub Releases (recommended)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/arturo-enriquez-v/autohost-cli/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/autohost-systems/autohost-cli/main/scripts/install.sh | bash
 ```
 
 The script auto-detects your OS and architecture, downloads the latest binary from GitHub Releases, verifies the checksum, and installs it.
@@ -41,7 +41,7 @@ source ~/.bashrc
 ### Specific version
 
 ```bash
-VERSION=v0.4.0 curl -fsSL https://raw.githubusercontent.com/arturo-enriquez-v/autohost-cli/main/scripts/install.sh | bash
+VERSION=v0.4.0 curl -fsSL https://raw.githubusercontent.com/autohost-systems/autohost-cli/main/scripts/install.sh | bash
 ```
 
 ### Verify installation
@@ -67,7 +67,7 @@ autohost up                # authorize this node in the browser and connect it t
 ### Build from source
 
 ```bash
-git clone https://github.com/arturo-enriquez-v/autohost-cli.git
+git clone https://github.com/autohost-systems/autohost-cli.git
 cd autohost-cli
 go build -o autohost main.go
 ```
@@ -113,7 +113,7 @@ autohost config view
 # Change the default URLs
 autohost config set api_url http://localhost:8080
 autohost config set cloud_url http://localhost:3000
-autohost config set vpn_server https://hs.autohst.dev
+autohost config set vpn_server https://headscale.example.com
 
 # Get a single value
 autohost config get api_url
@@ -123,7 +123,7 @@ autohost config get api_url
 1. **CLI flags** (`--api`, `--cloud`, `--login-server`)
 2. **Environment variables** (`AUTOHOST_API_URL`, `AUTOHOST_CLOUD_URL`, `AUTOHOST_VPN_SERVER`)
 3. **Config file** (`~/.autohost/config.yaml`)
-4. **Defaults** (`https://api.autohst.dev`, `https://cloud.autohst.dev`, `https://hs.autohst.dev`)
+4. **Defaults** (`https://api.autohost.systems`, `https://cloud.autohost.systems`; no VPN server)
 
 ### Customizing providers (`providers.yaml`)
 

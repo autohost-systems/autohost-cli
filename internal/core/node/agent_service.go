@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"autohost-cli/internal/platform/config"
 	"autohost-cli/internal/platform/providers"
 )
 
@@ -37,6 +38,8 @@ func (s *AgentService) Install() error {
 
 	cmd := exec.Command("bash", "-c", fmt.Sprintf("curl -fsSL %s | bash", agentCfg.InstallScriptURL))
 	cmd.Stdin = nil
+	// The script has its own default API URL; give it the one this CLI is configured with.
+	cmd.Env = append(os.Environ(), "AUTOHOST_API_URL="+config.Load().APIURL)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 

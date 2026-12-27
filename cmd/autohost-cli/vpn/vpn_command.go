@@ -35,7 +35,7 @@ func VPNCmd(svc *network.VPNService) *cobra.Command {
   autohost vpn connect --authkey <KEY>
 
   # Connect to a custom Headscale server:
-  autohost vpn connect --login-server https://hs.autohst.dev --authkey <KEY>`,
+  autohost vpn connect --login-server https://headscale.example.com --authkey <KEY>`,
 		Run: func(cmd *cobra.Command, args []string) {
 			if err := svc.Connect(loginServer, authKey); err != nil {
 				fmt.Printf("❌ Failed to connect to the VPN: %v\n", err)

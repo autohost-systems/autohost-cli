@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	DefaultCloudURL  = "https://cloud.autohst.dev"
-	DefaultAPIURL    = "https://api.autohst.dev"
+	DefaultCloudURL  = "https://cloud.autohost.systems"
+	DefaultAPIURL    = "https://api.autohost.systems"
 	DefaultVPNServer = ""
 )
 

@@ -61,7 +61,7 @@ func setCmd() *cobra.Command {
 		Args:  cobra.ExactArgs(2),
 		Example: `  autohost config set api_url http://localhost:8080
   autohost config set cloud_url http://localhost:3000
-  autohost config set vpn_server https://hs.autohst.dev`,
+  autohost config set vpn_server https://headscale.example.com`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			key := strings.ToLower(strings.TrimSpace(args[0]))
 			val := strings.TrimRight(strings.TrimSpace(args[1]), "/")
