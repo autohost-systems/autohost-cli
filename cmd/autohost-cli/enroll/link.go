@@ -20,7 +20,7 @@ func newLinkCmd(svc *node.EnrollService) *cobra.Command {
 		Use:   "link",
 		Short: "Link this node to the AutoHost API",
 		Example: `  autohost enroll link --token <user-token>
-  autohost enroll link --api https://api.autohost.dev --token <user-token> --name my-server`,
+  autohost enroll link --api https://api.autohost.systems --token <user-token> --name my-server`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if token == "" {
 				return errors.New("--token is required")

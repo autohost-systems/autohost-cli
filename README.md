@@ -113,7 +113,7 @@ autohost config view
 # Change the default URLs
 autohost config set api_url http://localhost:8080
 autohost config set cloud_url http://localhost:3000
-autohost config set vpn_server https://hs.autohst.dev
+autohost config set vpn_server https://headscale.example.com
 
 # Get a single value
 autohost config get api_url
@@ -123,7 +123,7 @@ autohost config get api_url
 1. **CLI flags** (`--api`, `--cloud`, `--login-server`)
 2. **Environment variables** (`AUTOHOST_API_URL`, `AUTOHOST_CLOUD_URL`, `AUTOHOST_VPN_SERVER`)
 3. **Config file** (`~/.autohost/config.yaml`)
-4. **Defaults** (`https://api.autohst.dev`, `https://cloud.autohst.dev`, `https://hs.autohst.dev`)
+4. **Defaults** (`https://api.autohost.systems`, `https://cloud.autohost.systems`; no VPN server)
 
 ### Customizing providers (`providers.yaml`)
 
