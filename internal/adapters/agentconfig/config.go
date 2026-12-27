@@ -35,6 +35,18 @@ const (
 	clientKeyPath  = "/etc/autohost/certs/client.key"
 )
 
+// CheckInstalled returns an error if the agent's config file does not exist, i.e. the agent is not installed.
+func CheckInstalled() error {
+	return checkInstalled(configPath)
+}
+
+func checkInstalled(path string) error {
+	if _, err := os.Stat(path); os.IsNotExist(err) {
+		return fmt.Errorf("the agent is not installed (%s does not exist). Run 'autohost agent install' first", path)
+	}
+	return nil
+}
+
 // Load reads the agent config from /etc/autohost/config.yaml.
 func Load() (*AgentConfig, error) {
 	content, err := os.ReadFile(configPath)
@@ -58,8 +70,8 @@ func Load() (*AgentConfig, error) {
 // Save updates api_url and agent_token in /etc/autohost/config.yaml, preserving
 // all other content. Uses sudo when the process is not running as root.
 func Save(cfg AgentConfig) error {
-	if _, err := os.Stat(configPath); os.IsNotExist(err) {
-		return fmt.Errorf("config file does not exist: %s. Please run 'autohost agent install' first", configPath)
+	if err := CheckInstalled(); err != nil {
+		return err
 	}
 
 	content, err := os.ReadFile(configPath)

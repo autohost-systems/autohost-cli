@@ -15,6 +15,7 @@ import (
 	"encoding/pem"
 	"fmt"
 	"net"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
@@ -24,6 +25,11 @@ import (
 type EnrollService struct{}
 
 func (s *EnrollService) Link(api, token, name string) error {
+	// Before the request: the token is single-use and would be spent for nothing.
+	if err := agentconfig.CheckInstalled(); err != nil {
+		return err
+	}
+
 	nd := s.GatherNodeData()
 	if name != "" {
 		nd.HostName = name
@@ -73,12 +79,30 @@ func (s *EnrollService) Link(api, token, name string) error {
 	}
 
 	fmt.Println("✅ Configuration updated in /etc/autohost/config.yaml")
-	fmt.Println()
-	fmt.Println("📝 Next steps:")
-	fmt.Println("  1. Enable the service: sudo systemctl enable autohost-agent")
-	fmt.Println("  2. Start the service:  sudo systemctl start autohost-agent")
-	fmt.Println("  3. Check the status:  sudo systemctl status autohost-agent")
+	startAgent()
 	return nil
+}
+
+// startAgent enables the agent and restarts it: one that was already running would keep the old token.
+// The node is enrolled by now, so a failure only prints how to do it by hand.
+func startAgent() {
+	const service = "autohost-agent"
+	for _, action := range []string{"enable", "restart"} {
+		args := []string{"systemctl", action, service}
+		if os.Geteuid() != 0 {
+			args = append([]string{"sudo"}, args...)
+		}
+		cmd := exec.Command(args[0], args[1:]...)
+		cmd.Stdin = os.Stdin
+		cmd.Stderr = os.Stderr
+		if err := cmd.Run(); err != nil {
+			fmt.Printf("⚠️  Could not %s the agent service: %v\n", action, err)
+			fmt.Printf("   Run: sudo systemctl enable %s && sudo systemctl restart %s\n", service, service)
+			return
+		}
+	}
+	fmt.Println("✅ Agent restarted. The node will appear online in your panel in a few seconds.")
+	fmt.Printf("   Check it with: sudo systemctl status %s\n", service)
 }
 
 func (s *EnrollService) GatherNodeData() *NodeData {

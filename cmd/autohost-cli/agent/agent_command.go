@@ -25,8 +25,8 @@ func newInstallCmd(svc *node.AgentService) *cobra.Command {
 		Use:   "install",
 		Short: "Install the agent (binary, base config and systemd service)",
 		Long: `Downloads and installs the agent binary, an empty base configuration
-and the systemd service file. After installing, run 'autohost up'
-to connect the node to the cloud.`,
+and the systemd service file. After installing, run 'autohost up' or
+'autohost enroll link' to connect the node; that also starts the agent.`,
 		Example: "  autohost agent install",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return svc.Install()
